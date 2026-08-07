@@ -1,0 +1,46 @@
+{
+  "name": "aura-wall-card",
+  "version": "0.1.0",
+  "description": "Framework-agnostic wallpaper card with VanillaTilt hover and info panel.",
+  "type": "module",
+  "main": "./src/index.js",
+  "module": "./src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./styles.css": "./src/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "dev": "vite --config demo/vite.config.js",
+    "build:demo": "vite build --config demo/vite.config.js",
+    "preview": "vite preview --config demo/vite.config.js"
+  },
+  "keywords": [
+    "card",
+    "tilt",
+    "hover",
+    "wallpaper",
+    "vanilla-tilt"
+  ],
+  "author": "lost-cherry <553636890@qq.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LostEvangel/aura-wall-card.git"
+  },
+  "bugs": {
+    "url": "https://github.com/LostEvangel/aura-wall-card/issues"
+  },
+  "homepage": "https://github.com/LostEvangel/aura-wall-card#readme",
+  "dependencies": {
+    "vanilla-tilt": "^1.8.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

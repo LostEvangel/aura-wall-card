@@ -1,0 +1,233 @@
+/* Aura Wall Card — card + hover only (no page chrome) */
+
+.awc-root {
+  --awc-text: #f2f4f8;
+  --awc-card-bg: rgba(255, 255, 255, 0.08);
+  --awc-card-border: rgba(255, 255, 255, 0.5);
+  --awc-card-shadow: rgba(0, 0, 0, 0.5) 20px 20px 50px;
+  --awc-panel-bg: rgba(12, 16, 24, 0.55);
+  --awc-panel-shadow: 0 0 15px rgba(255, 255, 255, 0.28);
+  --awc-tag-border: rgba(204, 204, 204, 0.7);
+  --awc-tag-shadow: inset 0 0 10px rgba(0, 0, 0, 0.45);
+  --awc-cta-bg: rgba(28, 28, 32, 0.72);
+  --awc-cta-bg-hover: rgba(40, 40, 46, 0.85);
+  --awc-cta-border: rgba(255, 255, 255, 0.92);
+  --awc-cta-color: #fff;
+  --awc-cta-glow: 0 0 12px rgba(255, 255, 255, 0.28);
+  --awc-stats-bg: rgba(0, 0, 0, 0.35);
+  --awc-radius: 15px;
+  --awc-font: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-family: var(--awc-font);
+  color: var(--awc-text);
+  box-sizing: border-box;
+}
+
+.awc-root[data-awc-theme="light"] {
+  --awc-text: #1a1d24;
+  --awc-card-bg: rgba(255, 255, 255, 0.92);
+  --awc-card-border: rgba(30, 30, 30, 0.18);
+  --awc-card-shadow: rgba(20, 24, 40, 0.14) 12px 16px 32px;
+  --awc-panel-bg: rgba(255, 255, 255, 0.78);
+  --awc-panel-shadow: 0 0 14px rgba(30, 40, 60, 0.16);
+  --awc-tag-border: rgba(60, 60, 60, 0.35);
+  --awc-tag-shadow: inset 0 0 8px rgba(0, 0, 0, 0.08);
+  --awc-cta-bg: rgba(255, 255, 255, 0.88);
+  --awc-cta-bg-hover: rgba(248, 248, 248, 0.96);
+  --awc-cta-border: rgba(40, 40, 40, 0.75);
+  --awc-cta-color: #1a1d24;
+  --awc-cta-glow: 0 0 10px rgba(0, 0, 0, 0.12);
+  --awc-stats-bg: rgba(245, 246, 248, 0.92);
+}
+
+.awc-root *,
+.awc-root *::before,
+.awc-root *::after {
+  box-sizing: border-box;
+}
+
+.awc-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.2vw;
+  width: 100%;
+}
+
+.awc-card {
+  position: relative;
+  width: 100%;
+  max-width: 413px;
+  aspect-ratio: 1 / 0.7;
+  border-radius: var(--awc-radius);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--awc-card-bg);
+  border-top: 1px solid var(--awc-card-border);
+  border-left: 1px solid var(--awc-card-border);
+  border-right: none;
+  border-bottom: none;
+  box-shadow: var(--awc-card-shadow);
+  transform-style: preserve-3d;
+  will-change: transform;
+  z-index: 1;
+}
+
+.awc-card--grid {
+  width: 21.5%;
+  max-width: none;
+}
+
+.awc-card__media {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.awc-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.awc-card__panel {
+  position: relative;
+  z-index: 2;
+  width: 90%;
+  height: 80%;
+  border-radius: 1.8vw;
+  background: var(--awc-panel-bg);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(150px);
+  transition: opacity 0.5s, transform 0.5s;
+  pointer-events: none;
+}
+
+.awc-card:hover .awc-card__panel,
+.awc-card:focus-within .awc-card__panel {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+  box-shadow: var(--awc-panel-shadow);
+}
+
+.awc-card__tags {
+  width: 90%;
+  height: 58%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  overflow: auto;
+}
+
+.awc-card__tag {
+  color: var(--awc-text);
+  border: 1px solid var(--awc-tag-border);
+  border-radius: 999px;
+  padding: 0.28rem 0.65rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.25);
+  box-shadow: var(--awc-tag-shadow);
+}
+
+.awc-card__cta {
+  margin-top: auto;
+  margin-bottom: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-width: 5.5rem;
+  padding: 0.35rem 1.05rem;
+  border-radius: 999px;
+  border: 2px solid var(--awc-cta-border);
+  text-decoration: none;
+  color: var(--awc-cta-color);
+  font-weight: 500;
+  font-size: 0.85rem;
+  background: var(--awc-cta-bg);
+  box-shadow: var(--awc-cta-glow);
+  transition: transform 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.awc-card__cta::after {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  background: currentColor;
+  clip-path: polygon(0 15%, 100% 50%, 0 85%, 18% 50%);
+  opacity: 0.95;
+}
+
+.awc-card__cta:hover,
+.awc-card__cta:focus-visible {
+  transform: scale(0.96);
+  outline: none;
+  background: var(--awc-cta-bg-hover);
+}
+
+.awc-card__stats {
+  width: 100%;
+  height: 14%;
+  min-height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 0.25rem;
+  padding: 0 0.4rem;
+  font-size: 0.68rem;
+  color: var(--awc-text);
+  background: var(--awc-stats-bg);
+  white-space: nowrap;
+}
+
+.awc-card__stats span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 1100px) {
+  .awc-card--grid {
+    width: 30%;
+  }
+}
+
+@media (max-width: 800px) {
+  .awc-card--grid {
+    width: 46%;
+  }
+}
+
+@media (max-width: 520px) {
+  .awc-card--grid {
+    width: 92%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .awc-card__panel,
+  .awc-card__cta {
+    transition: none !important;
+  }
+
+  .awc-card__panel {
+    transform: none;
+  }
+
+  .awc-card:hover .awc-card__panel,
+  .awc-card:focus-within .awc-card__panel {
+    transform: none;
+  }
+}
